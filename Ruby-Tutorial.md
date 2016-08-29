@@ -1275,6 +1275,16 @@ puts(Bible::Job)
         
 ```
 
+### Variables Revisited
+
+Name begins with | Variable type | Use
+--- | --- | ---
+`$` | Global variable | Can be written and called anywhere in the code file
+`@` | Instance variable | Can be written anywhere, can only be called at same level or higher 
+`[a-z]` or `_` | Local variable | Must be written and called on the same level
+`[A-Z]` | Constant | Can be written and called anywhere. Should not be changed, but can be coerced if necessary.
+@@ | Class variable | Written where class is defined. Called from within a class. 
+
 ## Projects
 
 ### History Project
