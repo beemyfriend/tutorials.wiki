@@ -1267,6 +1267,8 @@ puts(Bible::Job)
 
 ### History Project
 
+`Need to break this up into smaller chunks to explain why I'm writing the code this way. Need a slower progression. Also, need to add a testing\refractoring section to this project. Also, add comments to code to make logic clear.`
+
 I have recently developed an interest in Chile -  a skinny looking country in South America. I don't know why I care about this country - I actually know nothing about it - but it think it might be a place worth learning about. I'm told that history is pretty important, so maybe I should do some research on the country's history. 
 
 ```ruby
@@ -1333,7 +1335,7 @@ select_president(input)
 
 You know what? I actually hate history. I understand history's importance, but I really hate doing historical research. Luckily, I have a good friend who is a history buff. He loves to read about and talk about the past. I asked him if he wanted to fill in my `ChileHistory` module, and he gave me a wierd look. He doesn't really know what a `module` is and, in fact, he really has no interest in coding. So we are two very different people: I love coding, but hate history and he hates coding, but loves history. Can we both do what we love, avoid what we hate, and somehow work together on making a `ChileHistory` module?
 
-ABSOLUTESLY!
+ABSOLUTELY!
 
 I am going to make a program that asks him certain questions (in plain english) and figures out how to use his answers to make a module. In essence my program will take his `boring-english` response and convert it into `Ruby` code!
 
@@ -1665,6 +1667,8 @@ create_history(input)
 
 ### Sad Project
 
+`Need to create a 'story tree' to show the logic of the simulator's dialogue. Need to work harder on the test section. Need to add comments`
+
 I hate watching the news. It depresses me so much. Everytime I watch the news I end up hearing a sad story that makes me want to cry. Just the other day I heard about how there are a lot of kids who get kicked out of there homes because their parents find out that they are either gay or pregnant. I was enraged by this. Instead of getting the care and nurturing these kids need, they get thrown out into what may easily become a death sentence. I think a `sad life simulator` might help people understand the problem...
 
 ```ruby
@@ -1752,7 +1756,7 @@ elsif (player[:health] <= 0)
 end 
 ```
 
-Ok, that is pretty sad, but it isn't very comprehensive. The kid is almost guarenteed to die in this simulator, but the truth is that many kids who get kicked out of there homes end up surviving. Jake Shears of Scissor Sisters is an example of a gay kid who got kicked out of his home, but ended up not living a successful life. I think it is fair to note that he is a lucky guy and is not a typical example of a kid who gets kicked out of his home. 
+Ok, that is pretty sad, but it isn't very comprehensive. The kid is almost guarenteed to die in this simulator, but the truth is that many kids who get kicked out of there homes end up surviving. Jake Shears of Scissor Sisters is an example of a gay kid who got kicked out of his home, but ended up living a successful life. I think it is fair to note that he is a lucky guy and is not a typical example of a kid who gets kicked out of his home. 
 
 Luck has a strong influence on whether these kids live or die. It turns out that there are a number of shelters dedicated to pregnant teen girls and lgbtq youth who get kicked out of their homes. But, only few are lucky enough to either know that these shelters exist and be able to get to one. 
 
@@ -2460,6 +2464,8 @@ end
 ```
 
 ### Frozen Office Project
+
+`Add another song? Add phrase sentiment? Refractor so song is in one file, sentience module is in other file, and basic code is in another file.`
 
 You know what? We've done some pretty challenging things. We've learned about testing, about refractoring, writing functions that write functions, and creating files. That is pretty impressive. Let's take a break and reflect on one of my favorite Disney songs. 
 
