@@ -545,7 +545,7 @@ p(otherHash)
 
 
 ## Control Flow
-
+`Need to find a place to discuss local variables, instance variables, global variables, and class variables...`
 ### Loops
 
 Sometimes you want to process multiple objects. Ruby makes this easy to do with loops. `for` loops are the standard looping mechanism for most languages. They except an iterator and an object containing multiple objects. An iterator is a variable that represents each object within the object.
@@ -599,13 +599,23 @@ An alternative `for` loops are `each` loops
   puts(num ** 2)
 end
 
-array = ['ONE', 'TWO', 'THREE']
+puts('...')
 
+array = ['ONE', 'TWO', 'THREE']
+hash = {key1: 'first value', key2: 'second value'}
 
 array.each do |item| 
   puts('count: ' + item)
 end
+
+puts('...')
+#Hashes need an iterator for both the keys and the values
+
+hash.each do |key, value|
+  puts("#{key}: #{value}")
+end
   
+puts('...')
 # you can put each loops within other loops
 
 array.each do |i|
@@ -627,8 +637,10 @@ end
 [1, 2, 3].each { |i| puts(i ** 2)}
 
 array = ['ONE', 'TWO', 'THREE']
+hash = {key1: 'first value', key2: 'second value'}
 
 array.each {|i| puts('count: ' + i)}
+hash.each {|k,v| puts("#{k}: #{v}")}
 ```
 
 If you want to do something a certain number of times, then you can use the `.times` method. This method doesn't need an iterator.
