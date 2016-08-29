@@ -18,6 +18,7 @@
  2. [Intro to OOP](#intro-to-oop)
   3. [Class and Methods](#class-and-methods)
    4. [Modules](#modules)
+    5. [Variables Revisited](#variables-revisited)
 5. [Projects](#projects)
  2. [History Project](#history-project)
   3. [Sad Project](#sad-project)
@@ -1293,10 +1294,28 @@ Name begins with | Variable type | Use
 
 I have recently developed an interest in Chile -  a skinny looking country in South America. I don't know why I care about this country - I actually know nothing about it - but it think it might be a place worth learning about. I'm told that history is pretty important, so maybe I should do some research on the country's history. 
 
+Let's plan out how we can use code to help us study a country's history:
+
+```ruby
+#webscraping uses a gem. This tutorial avoids gems.
+1. Find out about a country's historical information by going to wikipedia.
+2. Find a list of potentially interesting historical information.
+3. Store information in a module so we can use this information in future code
+4. Create a hash for each historical list that we find interesting
+5. Create a method to access that information cleanly.
+
+```
+
 ```ruby
 # history_project.rb
 
+#Module's are useful for storing information long term. 
+#Keep all related information in a module, then  'require' and 'include' the module in code where the information
+#could be useful
 module ChileHistory
+        
+        #Hashes should be the go-to method of storing listed information
+        #especially if the list contains multiple variables.
 	PresidentInfo = {
 		'Salvador Allende' => {party: 'Socialist Party', began: 1970, ended: 1973},
 		'Augusto Pinochet' => {party: 'Military', began: 1983, ended: 1990},
@@ -1309,11 +1328,14 @@ module ChileHistory
 
 	}
 
+        #If a particular hash becomes too big, then it would be impractical to read all the keys in the hash
+        #A more practical way to get information, is to input a name, and see if there is a key that matches that name
+        #let's make a list of names so we know if an input matches a name on the list
 
 	PresidentNames = []
-
 	PresidentInfo.each { |k,v| PresidentNames << k } 
 
+        #Now, let's make a function that picks a matching name from the list
 	def select_president(name)
 		@selected = []
 
@@ -1355,13 +1377,14 @@ select_president(input)
 
 ```
 
-You know what? I actually hate history. I understand history's importance, but I really hate doing historical research. Luckily, I have a good friend who is a history buff. He loves to read about and talk about the past. I asked him if he wanted to fill in my `ChileHistory` module, and he gave me a wierd look. He doesn't really know what a `module` is and, in fact, he really has no interest in coding. So we are two very different people: I love coding, but hate history and he hates coding, but loves history. Can we both do what we love, avoid what we hate, and somehow work together on making a `ChileHistory` module?
+UGH!!!! I actually hate history. Looking up a country's history is BORING! I understand history's importance, but I really hate doing historical research. Luckily, I have a good friend who is a history buff. He loves to read about and talk about the past. I asked him if he wanted to fill in my `ChileHistory` module, and he gave me a wierd look. He doesn't really know what a `module` is and, in fact, he really has no interest in coding. So we are two very different people: I love coding, but hate history and he hates coding, but loves history. Can we both do what we love, avoid what we hate, and somehow work together on making a `ChileHistory` module?
 
 ABSOLUTELY!
 
 I am going to make a program that asks him certain questions (in plain english) and figures out how to use his answers to make a module. In essence my program will take his `boring-english` response and convert it into `Ruby` code!
 
 ```ruby
+#Check for bugs
 # create.rb
 
 def create_rb(file_name)
@@ -1379,7 +1402,7 @@ def create_rb(file_name)
 		print('>')
 		ended = gets.strip
 
-		@to_write << "'#{name}' => party: #{party}, began: #{began}, ended: #{ended}"
+		@to_write << "'#{name}' => party: '#{party}', began: '#{began}', ended: '#{ended}',"
 
 		puts("Do you want to enter another president's information?")
 		puts("type 'yes' or 'no'")
@@ -1396,6 +1419,8 @@ def create_rb(file_name)
 		i << "module " + country_name + "History\n"  << "\t" + country_name + 'Presidents = {'
 		@to_write = []
 		presidential_prompt
+                #get rid of last comma in hash. Would cause an error in the created module
+                @to_write.chop!
 		@to_write.each {|j| i << ("\t\t" + j + "\n")}
 		i << "\t}\n" << "end"
 	end
@@ -1410,6 +1435,7 @@ create_rb(input)
 My friend is pumped! He just made a beautiful and informative historical document! But he mentioned how my code was a little bit limiting. What if he wanted to add more information. What if he wanted to add historical data on wars? I scratched my head a little bit and came up with this:
 
 ```ruby
+#output could be cleaner with regards to indentation and newlines, but is a-ok
 # create2.rb
 
 def history_rb(file_name)
