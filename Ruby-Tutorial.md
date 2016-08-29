@@ -25,30 +25,41 @@
 
 ## Introduction
 
+This will not be a comprehensive tutorial - we will not learn all the nuances of Ruby. We're not going to spend too much time on any given topic. We're just going to look at some of the basic tools Ruby has to offer, and then we are going to use those basic tools to build a few different projects. You will not learn everything about Ruby by finishing this tutorial. The goal of this tutorial is to show you how easy it is to write 'complex' programs in Ruby. The goal of this tutorial is to inspire you to continue working and learning in Ruby. 
+
+This Tutorial is split into 5 different chapters. The first four chapters are dedicated to exploring the basic tools of Ruby. The final chapter is dedicated to showing different ways we can use those basic tools. 
+
 ### Setup
 
-`need to talk about installing ruby, basic command line (cd, cd.., dir), setting up a working directory, using a text editer, reccommend working online on IDE for windows users...`
+`NEEDS WORK`
 
 Instruction for installing Ruby can be found at: https://www.ruby-lang.org/en/documentation/installation/
 
-Sublime Text is a free text editer that is optimized for programming. A text editer like Sublime is better than using your computer's default text file because it changes the color of your text according to you code. Color changes make it easier to re-read your code: https://www.sublimetext.com/
+Sublime Text is a free text editer that is optimized for programming. A text editer like Sublime is better than using your computer's default text file because it changes the color of your text according to you code. Color changes make it easier to re-read your code. Also, most text-editers have an auto-fill feature that remembers different words you used within the file. Download Sublime at: https://www.sublimetext.com/
 
 Powershell is the command line for Windows. Both Linux and Macs have the Unix command line. When you open up the command line you can look at your current directory (your current folder or location in the computer) by typing `dir` and then pressing `enter`. You can move to a different folder that is located in your current directory by typing `cd folder_name` and then pressing `enter`. `cd` stands for 'change directory'. You can go back to your previous directory by typing `cd..` and then pressing `enter`. You can create a new directory (a new folder) by typing `mkdir folder_name`. `mkdir` stands for 'make directory' and creates a directory (a folder) in you current directory in the command line.
 
-You should make a new folder somewhere that is easily accessible. My command line automatically opens up to `C:\Users\name` but if you want to manually create a foder in you desktop by right clicking on your mouse pad, clicking 'new', and then clicking on 'new folder'. This file will be located in `C:\Users\name\Desktop`. Call the new folder something like 'my_workspace' or 'workspace' or 'whatever'. I refer to this folder as the 'working directory' throughout the tutorial. This folder is where you will put all your code files for this tutorial. 
+You should make a new folder somewhere that is easily accessible. My command line automatically opens up to `C:\Users\name` but if you want to manually create a folder in you desktop by right clicking on your mouse pad, clicking 'new', and then clicking on 'new folder'. This file will be located in `C:\Users\name\Desktop`. Call the new folder something like 'my_workspace' or 'workspace' or 'whatever'. I refer to this folder as the 'working directory' throughout the tutorial. This folder is where you will put all your code files for this tutorial. 
 
 Advice to anyone on a Windows computer: Windows is sometimes difficult to work with. It may be useful to work online. Cloud9 is an online development environment that puts the text editor and the command prompt on your Browser: https://c9.io/ . There is an IDE called `Ruby in Steel` that I haven't worked with, but I think it is an alternative to Cloud9.
 
 ### Following This Tutorial
 
-Each section of this tutorial contains blocks of code. Each block of code begins with a line `# file_name.rb`. You should create a text file with that name. Make sure that the text file is located in your working directory. In the text file you should type each line of code from the code block. Do not copy and paste. By typing in the code you will be forced to spend more time with the code block. It will also help you learn Ruby syntax by using muscle memory. Finally, if you write in a typo, then it forces you to spend even more time looking at the code to figure out where the typo is located. This is all very important for learning to code. 
+Each section of this tutorial contains blocks of code. Before doing anything, read the entire block of code. Each block of code begins with a line `# file_name.rb`. You should create a text file with that name. Make sure that the text file is located in your working directory. In the text file you should type each line of code from the code block. Do not copy and paste. By typing in the code you will be forced to spend more time with the code block. It will also help you learn Ruby syntax by using muscle memory. Finally, if you write in a typo, then it forces you to spend even more time looking at the code to figure out where the typo is located. This is all very important for learning to code. 
 
 Once you have written the code, then you should go to the command line and type `ruby file_name.rb`. This is how you run the code. This only works if your current directory is the same directory that you placed your code file. Remember, use `dir` to see what is inside your current directory. Use `cd folder_name` to move to a new directory. Use `cd..` to return to your previous directory.
 
+Again, the order is:
+
+`1. Read the code
+2. Create a text-file
+3. Type the code. 
+4. Run the code. 
+5. If the Code does not run, then read the error message and try to find the error in the code.`
+
 ### Hello World
 
-In general, programs allow you to interact with your computer. You can input data into the computer, you can read data from the computer, and you can tell your computer to do almost anything with that data. To demonstrate how easy this interaction is with ruby, we will make a simple 'Hello World' application. Let's open up a new text file, name it 'hello_world.rb', and save it to our working directory.
-
+In general, programs allow you to interact with your computer. You can input data into the computer, you can read data from the computer, and you can tell your computer to do almost anything with that data. To demonstrate how easy this interaction is with Ruby, we will make a simple 'Hello World' application. Let's open up a new text file, name it 'hello_world.rb', and save it to our working directory.
 
 ```ruby
 #hello_world.rb
@@ -60,7 +71,7 @@ response = gets.chomp()
 if response.downcase.include?('hello') 
   puts("The world says '#{response}' back")
 else 
-  puts("You should be nicer to the world...")
+  puts("You should say 'hello' to the world...")
 end
 
 ```
@@ -69,9 +80,11 @@ Now open up the command line, go to your working directory, and open 'hello_worl
 
 `ruby hello_world.rb`
 
-and make sure to type in a response.
+Then type a response into the command line and hit the 'enter' key.
 
-We have just made our first program together and it is a pretty complicated program at that. The computer asked us for information, we gve the computer information, and the computer reacted to our response. There is a lot going on in this code. The purpose of this tutorial is for you to understand Ruby to the point where you can write similiar code on your own. But for now, it is important that you realize that we made an interactive program in only 8 lines of code. That is really cool. 
+We have just made our first program together and it is a pretty complicated program at that. The computer asked us for information, we responded to the computer's request for information, and the computer reacted to our response. 
+
+There is a lot going on in this code. The purpose of this tutorial is for you to understand the basics of Ruby to the point where you can write similar code on your own. But for now, it is important that you realize that we made an interactive program in only 8 lines of code. That is really cool. 
  
 ### Ruby functions to get you started
 
@@ -168,7 +181,14 @@ end
 
 Ruby can do anything that your calculator can do. Below is a table of numerical operators:
 
-`need to make a chart`
+Symbol | Function | Example
+--- | --- | ---
++ | Add | 4 + 2 = 6
+- | Subtract | 4 - 2 = 2
+* | Multiply | 4 * 2 = 8
+/ | Divide | 4 / 2 = 2
+** | Power | 4 ** 2 = 16
+% | Modulo | 4 % 2 = 0
 
 Let's create a math.rb file and run it to see how these numerical operators work:
 
@@ -187,13 +207,19 @@ puts(25 % 5)
 
 ```
 
-This should all look pretty similar, with the exception of the modulous (%) operator. What the modulous does is return the remainder of the first number when divided by the second number.
+This should all look pretty similar, with the exception of the modulo (%) function. What the modulo does is return the remainder of the first number when divided by the second number.
 
 The order of operations with regard to math is no different in Ruby than it is in regular mathmatics. Please look over the below table for a quick review: 
 
-`need to make a chart`
+Order | Symbols
+--- | ---
+First | `()`
+Second |  `**` 
+Third | `%`
+Fourth | `*` and `\`
+Fifth | '+' and `-`
 
-Please note that any code in brackets get evaulated first. Also code is evaluated from left to right. If, for any reason, you feel uncertain about how to write a mathmatical equation, then please use the brackets to control how the equation gets evaluated. 
+Please note that any code in brackets get evaluated first. Also code is evaluated from left to right. If, for any reason, you feel uncertain about how to write a mathematical equation, then please use the brackets to control how the equation gets evaluated. 
 
 Write up the following code, but before you run it in your console, take a guess at what each `puts` statement returns. Try to take a guess and use the above table as a reference.
 
@@ -205,21 +231,24 @@ puts(5 + 3 ** 2)
 puts(5 * 3 ** 2)
 puts(10 * 3 ** 2 / 5)
 
+puts('----')
+
 puts((10 * 3) ** 2 / 5)
 puts(10 * 3 ** (2 / 5))
 puts((10 * 3) ** (2 / 5))
+
+puts('----')
 
 #using floats
 puts(10 * 3 ** (2.0/5))
 puts(30 ** (2.0/5))
 ```
 
-
-The last two lines of code introduce the float. There are two types of numbers: Integers, which are numbers without decimal points, and Floats, which are numbers with decimal points. Generally, if you work with mathmatical operators using just integers, then the result will be an integer. Likewise, if you work with mathmatical operators using just floats, then the result will be a float. If you mix the two, then the result will be a float. This is important for two reasons. First, When you are dividing two numbers and you want the result to be a little more precise, you will need to use a float. Integers always return integers so all results will always be rounded. 
+The last two lines of code introduce the float. There are two types of numbers: Integers, which are numbers without decimal points, and Floats, which are numbers with decimal points. Generally, if you work with mathematical operators using just integers, then the result will be an integer. Likewise, if you work with mathematical operators using just floats, then the result will be a float. If you mix the two, then the result will be a float. This is important for two reasons. First, When you are dividing two numbers and you want the result to be a little more precise, you will need to use a float. Integers always return integers so all results will always be rounded. Second, your computer works a lot harder when it processes floats. The second reason is only important when you are working on more advanced programs, but I still think it is worth mentioning. 
 
 ### Strings 
 
-Strings are characters and are read literally. They are called in two different ways: with double quotes `""` and single quotes `''`. Before showing examples of strings, it is important to notice that strings called within double quotes are more flexible and that strings called within single quotes are more literal. Let's go ahead and see the difference:
+Strings are characters and are read literally. They are called in two different ways: with double quotes `""` and single quotes `''`. Before showing examples of strings, it is important to notice that strings called within double quotes are flexible and that strings called within single quotes are literal. Let's go ahead and see the difference:
 
 ```ruby
 #strings.rb
@@ -233,9 +262,9 @@ puts("I am currently watching #{musical}")
 puts('I am currently watching #{musical}')
 ```
 
-If you wanted to evaluate an equation within a string, then you need to use double quotes `""`. The equation needs to be placed within a`#{}` and will not be evaluated if single quotes `''` are used. `#{]` also evaluates variables.  
+If you wanted to evaluate an equation within a string, then you need to use double quotes `""`, the equation needs to be placed within a`#{}` and will not be evaluated if single quotes `''` are used. `#{]` also evaluates variables.  
 
-So there are a lot of things we can do with a string:
+There are a lot of things we can do with a string:
 
 ```ruby
 # stingmethods.rb
@@ -280,20 +309,30 @@ p('111'.to_i)
 p(11.0.to_s)
 p('11.0'.to_f)
 
-#You can see if a string include's a substring
+#You can see if a string includes a substring
 
 puts('hello my baby'.include?('baby'))
 puts('hello my baby'.include?('darling'))
 
 #You can replace a substring with a different substring
 
-puts('hello my baby'.gsub('baby', 'darling'))
-puts('hello my baby'.gsub('hello my', 'goodby'))
-
+x = 'hello my baby'
+puts(x.gsub('baby', 'darling'))
+puts(x)
+puts(x.gsub!('hello', 'goodbye'))
+puts(x)
 
 ```
 
 There is a neat trick for strings. The backslash `\` ads a special function to some characters within a strinig.  Below are some escape sequences that allow you to use special characters:
+
+Sequence | Effect
+--- | ---
+\n | Adds a new line to the string
+\t | Adds a tab to the string
+\s | Adds a space to the string
+\' | Shows a single-quote in a single-quoted string
+\" | Shows a double-quote in a double-quoted string
 
 ```ruby
 # escape.rb
@@ -307,7 +346,7 @@ puts("In the off chance you need to use a backslash before a normally escaped ch
 
 ```
 
-A close relative of the string is the symbol. While strings are identified by quotation marks `''` and `""`, symbols are identified by a colon `:`. Symbols are a little more efficient than strings because they never change. They can be useful for Hashes (which we will learn about shortly). We will use the Method `.object_id` to show that everytime a string is written, it creates a new object. Everytime a symbol is written, it shows the same object.
+A close relative of the string is the symbol. While strings are identified by quotation marks `''` and `""`, symbols are identified by a colon `:`. Symbols are a little more efficient than strings because they never change. They can be useful for Hashes (which we will learn about shortly). We will use the `.object_id` method to show that everytime a string is written, it creates a new object. Every time a symbol is written, it shows the same object.
 
 ```ruby
 # symbols.rb
@@ -325,6 +364,17 @@ p('hello'.object_id)
 ### Booleans
 
 Simply put, booleans are variables that either return `true` or `false`. Booleans are really important for control flow, which we will talk about in the next chapter. Below are the tools you would use to find out if an equation is `true` or `false`:
+
+Symbols | Effect
+--- | ---
+`a == b` | Returns `true` if `a` and `b` are the same.
+`a != b` | Returns `true` if `a` and `b` are not the same.
+`a < b` | Returns `true` if `a` is less than `b`.
+`a > b` | Returns `true` if `a` is greater than `b`.
+`a <= b` | Returns `true` if `a` is less than or equal to `b`.
+`a >= b` | Returns `true` if `a` is less than or equal to `b`.
+`a | b` | Returns `true` if either `a` or `b` are `true`.
+`a & b` | Returns `true` only if both `a` and `b` are `true`.
 
 Let's see how we can use boolean operators to create booleans (`true` or `false`):
 
@@ -345,13 +395,14 @@ puts("b % a == 0: #{b % a == 0}")
 puts("a + b == 15: #{a + b == 15}")
 puts("a - b >= 0: #{a - b >= 0}")
 
-# And/Or boolean operators compare two booleans together
-puts("true ")
-
+puts(true | false)
+puts(true & false)
+puts(true & true)
+puts((a==5) | (b==5))
+puts((a==5) & (b==5))
 ```
 
 There are even boolean operators used to compare booleans. And `&` only returns `true` if the two booleans it compares are both `true`. Or `|` only returns `false` if the two booleans it compares are both `false`. Not '!(boolean)` returns the opposite boolean.
-
 
 The boolean operators we used above are just the basic boolean operators found in most programming languages. Ruby has some amazing booleans in addition to the basic ones we've shown, most of them end with a question mark `?`. Below we will get just a taste of some of the cool booleans Ruby has to offer:
 
@@ -360,9 +411,9 @@ The boolean operators we used above are just the basic boolean operators found i
 
 string = 'This is just a normal, boring, string'
 
-puts("string.include?('just'): #{string.include?('just')}") # does variable string include the sub-string 'just'?
+# does variable string include the sub-string 'just'?
+puts("string.include?('just'): #{string.include?('just')}") 
 puts("string.clear?: #{string.empty?}")
-
 
 ```
 
