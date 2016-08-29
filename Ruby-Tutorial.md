@@ -1384,7 +1384,7 @@ ABSOLUTELY!
 I am going to make a program that asks him certain questions (in plain english) and figures out how to use his answers to make a module. In essence my program will take his `boring-english` response and convert it into `Ruby` code!
 
 ```ruby
-#Check for bugs
+#inconsistent with other examples, but works
 # create.rb
 
 def create_rb(file_name)
@@ -1419,8 +1419,8 @@ def create_rb(file_name)
 		i << "module " + country_name + "History\n"  << "\t" + country_name + 'Presidents = {'
 		@to_write = []
 		presidential_prompt
-                #get rid of last comma in hash. Would cause an error in the created module
-                @to_write.chop!
+           #get rid of last comma in hash. Would cause an error in the created module
+           @to_write.last.chop!
 		@to_write.each {|j| i << ("\t\t" + j + "\n")}
 		i << "\t}\n" << "end"
 	end
